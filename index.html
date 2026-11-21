@@ -43,7 +43,22 @@ header.solid{background:rgba(30,34,48,.88);backdrop-filter:blur(14px);-webkit-ba
 .nav ul{display:flex;gap:28px;list-style:none;color:#E9E3DA;font-size:15px;font-weight:500}
 .nav ul a:hover{color:var(--ama)}
 .nav .btn{padding:10px 18px;font-size:14px}
-@media(max-width:860px){.nav ul{display:none}.nav img{height:32px}}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+header.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){
+.nav{flex-wrap:wrap;gap:10px}
+.nav>a:first-child{margin-right:auto}
+.nav img{height:32px}
+.menu-btn{display:flex}
+.nav .btn{padding:10px 14px;font-size:13px}
+.nav ul{display:none;order:5;width:100%;flex-direction:column;gap:0;margin-top:6px;font-size:17px}
+.nav ul li a{display:block;padding:15px 4px;border-top:1px solid rgba(255,255,255,.1)}
+header.open{background:rgba(30,34,48,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0 14px}
+header.open .nav ul{display:flex}
+}
 
 /* hero */
 .hero{position:relative;background:radial-gradient(1200px 600px at 85% 10%,#2c3350 0,transparent 60%),var(--graf);color:var(--creme);padding:150px 0 90px;overflow:hidden}
@@ -185,8 +200,9 @@ footer{background:var(--graf);color:#BFB9B0;padding:60px 0 30px;margin-top:96px}
 <body>
 <header id="topo"><div class="wrap nav">
   <a href="#"><img src="img/logo.png" alt="Print Ateliê 3D"></a>
-  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="sensoriais.html">Sensoriais</a></li><li><a href="empresas.html">Para empresas</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul id="menu-nav"><li><a href="#catalogo">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="sensoriais.html">Sensoriais</a></li><li><a href="empresas.html">Para empresas</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <a class="btn btn-zap" data-zap="Olá! Vim pelo site da Print Ateliê 3D e quero fazer um pedido." href="#" target="_blank" rel="noopener">WhatsApp</a>
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-nav"><span></span><span></span><span></span></button>
 </div></header>
 
 <section class="hero">
@@ -340,6 +356,13 @@ footer{background:var(--graf);color:#BFB9B0;padding:60px 0 30px;margin-top:96px}
   function observa(){document.querySelectorAll(".rv:not(.vis)").forEach(function(el,j){if(io){el.style.transitionDelay=(el.classList.contains("card")?(j%4)*70:0)+"ms";io.observe(el);}else el.classList.add("vis");});}
   render();
 })();
+</script>
+<script>
+(function(){var h=document.getElementById("topo"),b=h&&h.querySelector(".menu-btn");if(!b)return;
+function set(o){h.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");}
+b.addEventListener("click",function(){set(!h.classList.contains("open"));});
+h.querySelectorAll("ul a").forEach(function(a){a.addEventListener("click",function(){set(false);});});
+addEventListener("resize",function(){if(innerWidth>860)set(false);});})();
 </script>
 </body>
 </html>
