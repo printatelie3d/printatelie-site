@@ -98,6 +98,25 @@ h2 em{font-style:normal;color:var(--lar)}
 .inp{width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid rgba(255,244,230,.16);background:rgba(255,244,230,.06);color:var(--creme);font:inherit;font-size:14.5px;margin-top:8px}
 .inp::placeholder{color:rgba(255,244,230,.45)}
 .inp:focus{outline:none;border-color:var(--lar)}
+.item{border-radius:14px;background:rgba(255,244,230,.06);border:1.5px solid rgba(255,244,230,.14);padding:12px;margin-bottom:8px;transition:border-color .15s,background .15s}
+.item.on{border-color:var(--lar);background:rgba(253,110,15,.12)}
+.it-top{display:flex;align-items:center;gap:10px}
+.it-top>div{flex:1}
+.it-top b{display:block;font-size:14.5px;font-weight:600}
+.it-top small{display:block;font-size:12px;opacity:.65;line-height:1.35;margin-top:2px}
+.it-top .pr{display:block;font-size:12.5px;font-weight:700;color:var(--ouro);margin-top:4px}
+.item .io{display:none;margin-top:10px;font-size:13.5px;padding:10px 12px}
+.item.on .io{display:block}
+.item .qtd button.p{background:var(--lar);color:#fff}
+.pg{grid-template-columns:1fr 1fr 1fr}
+.resumo{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,244,230,.05);border:1px dashed rgba(255,244,230,.22);font-size:13.5px}
+.resumo .ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.resumo .ln b{font-weight:600}
+.resumo .tt{border-top:1px solid rgba(255,244,230,.15);margin-top:6px;padding-top:8px}
+.resumo .tt b{color:var(--ouro);font-size:16px}
+.resumo .vazio{text-align:center;opacity:.7}
+.enviar.off{opacity:.5;box-shadow:none}
+.aviso.err{opacity:1;color:#FFB4A0;font-weight:600}
 .tot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,244,230,.2);font-size:14px}
 .tot b{font-size:18px;color:var(--ouro)}
 .enviar{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;font-weight:700;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 10px 24px -12px rgba(37,211,102,.9)}
@@ -186,29 +205,41 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
 
 <section class="rv" id="pedido">
   <div class="ped">
-    <h2>Monte sua <em style="color:var(--lar)">marmita</em></h2>
-    <p class="sub">Escolha aqui e o pedido já chega pronto no nosso WhatsApp.</p>
+    <h2>Monte seu <em style="color:var(--lar)">pedido</em></h2>
+    <p class="sub">Escolha quantas quiser de cada tamanho. O pedido chega pronto no nosso WhatsApp.</p>
 
-    <div class="lab">Tamanho</div>
-    <div class="opts" id="tam"></div>
+    <div class="lab">1 · Marmitas</div>
+    <div class="itens" id="itens"></div>
 
-    <div class="lab" style="display:flex;justify-content:space-between;align-items:center">Quantidade
-      <span class="qtd"><button type="button" id="menos" aria-label="Diminuir">−</button><span id="q">1</span><button type="button" id="mais" aria-label="Aumentar">+</button></span></div>
+    <div class="lab">2 · Quer acrescentar algo?</div>
+    <input class="inp" id="extra" placeholder="Ex.: refrigerante, suco, sobremesa">
 
-    <div class="lab">Como você quer?</div>
+    <div class="lab">3 · Entrega ou retirada</div>
     <div class="seg" id="modo">
       <button type="button" class="opt on" data-v="entrega"><b>🛵 Entrega</b></button>
       <button type="button" class="opt" data-v="retirada"><b>🏃 Vou buscar</b></button>
     </div>
+    <div id="boxEnd">
+      <input class="inp" id="end" placeholder="Rua, número e bairro" autocomplete="street-address">
+      <input class="inp" id="ref" placeholder="Ponto de referência (opcional)">
+    </div>
 
+    <div class="lab">4 · Pagamento</div>
+    <div class="seg pg" id="pag">
+      <button type="button" class="opt on" data-v="Pix"><b>Pix</b></button>
+      <button type="button" class="opt" data-v="Cartão"><b>Cartão</b></button>
+      <button type="button" class="opt" data-v="Dinheiro"><b>Dinheiro</b></button>
+    </div>
+    <input class="inp" id="troco" placeholder="Troco para quanto? (opcional)" inputmode="numeric" style="display:none">
+
+    <div class="lab">5 · Seu nome e observações</div>
     <input class="inp" id="nome" placeholder="Seu nome" autocomplete="name">
-    <input class="inp" id="end" placeholder="Endereço de entrega (rua, número, bairro)" autocomplete="street-address">
-    <input class="inp" id="obs" placeholder="Alguma observação? Ex.: sem salada, carne bem passada">
+    <input class="inp" id="obs" placeholder="Observação geral (opcional)">
 
-    <div class="tot"><span id="totT">Total</span><b id="tot">—</b></div>
+    <div class="resumo" id="resumo"></div>
     <button type="button" class="enviar" id="enviar">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
-      Enviar pedido no WhatsApp</button>
+      <span id="enviarT">Enviar pedido no WhatsApp</span></button>
     <p class="aviso" id="aviso">Confirmamos o pedido e o valor pelo WhatsApp.</p>
   </div>
 </section>
@@ -329,23 +360,51 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   document.getElementById("btnCardapio").href=wa("Olá! Vim pelo chaveiro do Paladar. Qual é o cardápio de hoje?");
   document.getElementById("lkWa").href=wa("Olá! Vim pelo chaveiro do Paladar.");
 
-  // monte sua marmita
-  var tam=document.getElementById("tam"),sel=0,q=1,modo="entrega";
-  MARMITAS.forEach(function(o,k){var b=document.createElement("button");b.type="button";b.className="opt"+(k===0?" on":"");
-    b.innerHTML='<span class="ck"></span><div><b>'+o.nome+'</b><small>'+o.desc+'</small></div><span class="pr">'+(o.preco!=null?reais(o.preco):"consultar")+'</span>';
-    b.onclick=function(){sel=k;[].forEach.call(tam.children,function(c,j){c.classList.toggle("on",j===k);});calc();};tam.appendChild(b);});
-  document.getElementById("menos").onclick=function(){if(q>1){q--;calc();}};
-  document.getElementById("mais").onclick=function(){if(q<30){q++;calc();}};
-  [].forEach.call(document.querySelectorAll("#modo .opt"),function(b){b.onclick=function(){modo=b.dataset.v;[].forEach.call(document.querySelectorAll("#modo .opt"),function(c){c.classList.toggle("on",c===b);});document.getElementById("end").style.display=modo==="entrega"?"":"none";calc();};});
-  function total(){var p=MARMITAS[sel].preco;if(p==null)return null;var t=p*q;if(modo==="entrega"&&TAXA_ENTREGA)t+=TAXA_ENTREGA;return t;}
-  function calc(){document.getElementById("q").textContent=q;var t=total();
-    document.getElementById("totT").textContent=q+"× "+MARMITAS[sel].nome.toLowerCase()+(modo==="entrega"&&TAXA_ENTREGA===0?" · entrega grátis":"");
-    document.getElementById("tot").textContent=t==null?"valor no WhatsApp":reais(t);}
-  calc();
+  // monte seu pedido
+  var qtd=MARMITAS.map(function(){return 0;}),obsI=MARMITAS.map(function(){return "";}),modo="entrega",pag="Pix";
+  var itens=document.getElementById("itens");
+  MARMITAS.forEach(function(o,k){
+    var el=document.createElement("div");el.className="item";
+    el.innerHTML='<div class="it-top"><div><b>'+o.nome+'</b><small>'+o.desc+'</small><span class="pr">'+(o.preco!=null?reais(o.preco):"valor no WhatsApp")+'</span></div>'+
+      '<span class="qtd"><button type="button" class="m" aria-label="Menos">−</button><span class="n">0</span><button type="button" class="p" aria-label="Mais">+</button></span></div>'+
+      '<input class="inp io" placeholder="Obs.: sem salada, mais arroz…">';
+    el.querySelector(".m").onclick=function(){if(qtd[k]>0){qtd[k]--;upd();}};
+    el.querySelector(".p").onclick=function(){if(qtd[k]<30){qtd[k]++;upd();}};
+    el.querySelector(".io").oninput=function(e){obsI[k]=e.target.value;};
+    itens.appendChild(el);
+  });
+  function grupo(id,cb){[].forEach.call(document.querySelectorAll("#"+id+" .opt"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#"+id+" .opt"),function(c){c.classList.toggle("on",c===b);});cb(b.dataset.v);upd();};});}
+  grupo("modo",function(v){modo=v;document.getElementById("boxEnd").style.display=v==="entrega"?"":"none";});
+  grupo("pag",function(v){pag=v;document.getElementById("troco").style.display=v==="Dinheiro"?"":"none";});
+  function n(){return qtd.reduce(function(a,b){return a+b;},0);}
+  function total(){var t=0;for(var k=0;k<MARMITAS.length;k++){if(!qtd[k])continue;if(MARMITAS[k].preco==null)return null;t+=MARMITAS[k].preco*qtd[k];}if(modo==="entrega"&&TAXA_ENTREGA)t+=TAXA_ENTREGA;return t;}
+  function upd(){
+    [].forEach.call(itens.children,function(el,k){el.querySelector(".n").textContent=qtd[k];el.classList.toggle("on",qtd[k]>0);});
+    var r="",t=total();
+    MARMITAS.forEach(function(o,k){if(qtd[k])r+='<div class="ln"><span>'+qtd[k]+'× '+o.nome+'</span><b>'+(o.preco!=null?reais(o.preco*qtd[k]):"—")+'</b></div>';});
+    if(n()&&modo==="entrega"&&TAXA_ENTREGA!=null)r+='<div class="ln"><span>Entrega</span><b>'+(TAXA_ENTREGA?reais(TAXA_ENTREGA):"grátis")+'</b></div>';
+    r+='<div class="ln tt"><span>Total</span><b>'+(!n()?"—":t==null?"valor no WhatsApp":reais(t))+'</b></div>';
+    document.getElementById("resumo").innerHTML=n()?r:'<div class="vazio">Toque no <b>+</b> para escolher suas marmitas</div>';
+    var be=document.getElementById("enviar");be.classList.toggle("off",!n());
+    document.getElementById("enviarT").textContent=n()?"Enviar pedido ("+n()+(n()>1?" marmitas":" marmita")+")":"Enviar pedido no WhatsApp";
+  }
+  upd();
+  function erro(el,txt){var a=document.getElementById("aviso");a.textContent=txt;a.classList.add("err");if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});}setTimeout(function(){a.classList.remove("err");a.textContent="Confirmamos o pedido e o valor pelo WhatsApp.";},3500);}
   document.getElementById("enviar").onclick=function(){
-    var nome=document.getElementById("nome").value.trim(),end=document.getElementById("end").value.trim(),obs=document.getElementById("obs").value.trim(),t=total();
-    var msg="Olá, Paladar! Quero fazer um pedido 🍛\n\n• "+q+"× "+MARMITAS[sel].nome+"\n• "+(modo==="entrega"?"Entrega"+(end?": "+end:""):"Vou buscar no restaurante")+(obs?"\n• Obs.: "+obs:"")+(t!=null?"\n• Total: "+reais(t):"")+(nome?"\n\nNome: "+nome:"")+"\n\n(pedido feito pelo chaveiro do Paladar)";
-    window.open(wa(msg),"_blank");
+    var g=function(id){return document.getElementById(id).value.trim();};
+    if(!n()){erro(null,"Escolha pelo menos 1 marmita 🙂");itens.scrollIntoView({block:"center",behavior:"smooth"});return;}
+    if(modo==="entrega"&&!g("end")){erro(document.getElementById("end"),"Coloque o endereço para a entrega");return;}
+    var t=total(),L=["Olá, Paladar! Quero fazer um pedido 🍛",""];
+    MARMITAS.forEach(function(o,k){if(qtd[k]){L.push("• "+qtd[k]+"× "+o.nome+(o.preco!=null?" ("+reais(o.preco*qtd[k])+")":""));if(obsI[k].trim())L.push("   ↳ "+obsI[k].trim());}});
+    if(g("extra"))L.push("• Acrescentar: "+g("extra"));
+    L.push("");
+    L.push(modo==="entrega"?"🛵 Entrega: "+g("end")+(g("ref")?" (ref.: "+g("ref")+")":""):"🏃 Vou buscar no restaurante");
+    L.push("💳 Pagamento: "+pag+(pag==="Dinheiro"&&g("troco")?" · troco para "+(/^[\d.,]+$/.test(g("troco"))?"R$ ":"")+g("troco"):""));
+    if(t!=null)L.push("💰 Total: "+reais(t));
+    if(g("obs"))L.push("📝 Obs.: "+g("obs"));
+    if(g("nome"))L.push("","Nome: "+g("nome"));
+    L.push("","(pedido feito pelo chaveiro do Paladar)");
+    window.open(wa(L.join("\n")),"_blank");
   };
 
   var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}});},{threshold:.1}):null;
