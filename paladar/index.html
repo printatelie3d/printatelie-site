@@ -70,6 +70,11 @@ h2 em{font-style:normal;color:var(--lar)}
 .d b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
 .d span{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.3}
 /* galeria */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.videos figure{min-width:0;margin:0}
+.videos video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--esc);border-radius:18px}
+.videos figcaption{margin-top:6px;font-size:13px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none!important}}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:none;width:68%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;scroll-snap-align:center;background:#EADBC8;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
@@ -201,6 +206,22 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
 <section class="rv">
   <div class="sec-t"><h2>Direto do <em>balcão</em></h2><small>arraste ›</small></div>
   <div class="gal" id="gal"></div>
+  <div class="videos" aria-label="Vídeos do Paladar">
+    <figure>
+      <video controls playsinline preload="none" poster="../midia-clientes/paladar/video-prato-da-casa-capa.webp" aria-label="Vídeo do prato da casa">
+        <source src="../midia-clientes/paladar/video-prato-da-casa.mp4" type="video/mp4">
+        <a href="../midia-clientes/paladar/video-prato-da-casa.mp4">Abrir vídeo do prato da casa</a>
+      </video>
+      <figcaption>Prato da casa</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="none" poster="../midia-clientes/paladar/video-almoco-capa.webp" aria-label="Vídeo do almoço no Paladar">
+        <source src="../midia-clientes/paladar/video-almoco.mp4" type="video/mp4">
+        <a href="../midia-clientes/paladar/video-almoco.mp4">Abrir vídeo do almoço</a>
+      </video>
+      <figcaption>Almoço no Paladar</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="rv" id="pedido">
@@ -303,20 +324,15 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   // Horário: [abre, fecha] em minutos (11h = 660, 14h = 840). null = fechado.
   var HOR=[null,[660,840],[660,840],[660,840],[660,840],[660,840],[660,840]]; // dom..sáb
   var ULTIMO_PEDIDO=810; // 13h30: aviso "peça até"
-  // Fotos do topo e da galeria
-  var G="https://lh3.googleusercontent.com/gps-cs-s/";
+  // Fotos fornecidas pelo Paladar e hospedadas neste site.
   var F={
-    carne:G+"ANWiy9RJP2RYeMU7uWni-BVsNEAiFRKJIPnDFQnFk2VPUeH68Dwbo0UWZCJC_ZxMEIsFwXShdYY1CCFKELsseixnyVbGdBICZ2Go5d0TfuMb1f13XKu82oTIFNzSPSLi2gfT5PxTy4lENc3JkwJS",
-    ossobuco:G+"ANWiy9R4XTNnzZocox00lMaoKU2GePWma1dPf62J80D9u_8cihx-ioexCqZRRP9UZUznNlXf5bv7VLfRroVJPH0rEdZQayzGEtRi_v4tR1izxuykEN8ogLdOeW2zcLL9Tzn4Od9HcSIyuC_lpHE",
-    frango:G+"ANWiy9RpKqSUYz8lCtI1420CfPSbBxwEySL-Xa52see_1y6PPodoN4C7yKYC-332-pNGUJqQqqVQWb625E_1_g5em37NVhUCL40147jdaoBwlf-Cd69IWUQAPOVpSpCeb6QhYOnoTkkQhiNh-Opp",
-    linguica:G+"ANWiy9R__gPJwR7AUxCaMQs5CkL6x49vZ5dMAVKQZ7NA6RXeyNAe1RWbM4bZS9b2t06jPmVWO6igP_6leTWorjSrG934KFmiHuPU0yGvaBOmZSKAhNb5--7tJ7uj9lSefxwgWSdRYkoeJG7BN9SP",
-    buffet:G+"ANWiy9RJUfndaFTD3kNs1g0QMWtXMVWkcmrljKq6mHQd_hZDX3ARDb0-oJYqr-0R8xfkQXeTFKqhD8WsUJLLy9o7eSuGRJC--Ifs1QAC1C2sZXrrK0x4Lmi52dV1XHHzudA60wtDEQf0AjufNL3c",
-    massa:G+"ANWiy9QPf6Or2kwlfeC1paWc0k1ZAaGxoA4rIg8U2uXv521B9yGZYRpfcKZT8YsbOLcrj3jAlcluzJW1dWPzAvTYefLJD96JKPQoU8wBVSbYoXHqLiu7UcmbCPStiiTT4zpMGOQGyktNeBY9A7da",
-    laranja:G+"ANWiy9QNEFNvrKD5apouD8ly-vkFy65vjyHTuR5IwmxZzx2i1AyYQ7BTqdO8LlBW2yg4CTJWiWp44jXDJ-V8RGeS0pa_S4XCzoHikv5iB1tE_4G17zfANm6Ysk_qgHdDyb4DFL-IfvWmRVes4omY",
-    fachada:G+"ANWiy9T3miR6n_Lxz84O_6m9o94cYl1JEFo5AHXwyEiIL1ynAQzQHz5dzB7aFSxhpbGdFsOzSyuMsLExnYdVMRHG6WNRBXgSWmsJS2y1Tq6iGoCv2zHYTJh2kEAuOxI3D9wX9yVtwq2Yy77t1tY"
+    grelhado:{src:"../midia-clientes/paladar/prato-com-grelhado.webp",alt:"Prato do Paladar com carne grelhada e acompanhamentos"},
+    buffet:{src:"../midia-clientes/paladar/buffet.webp",alt:"Pratos preparados no balcão do Paladar"},
+    acompanhamentos:{src:"../midia-clientes/paladar/prato-com-acompanhamentos.webp",alt:"Prato com carne, arroz e acompanhamentos"},
+    almoco:{src:"../midia-clientes/paladar/almoco-no-paladar.webp",alt:"Almoço servido no Paladar com arroz, salada e acompanhamentos"}
   };
-  var TOPO=["carne","ossobuco","frango","linguica","buffet","fachada"];
-  var GALERIA=["ossobuco","massa","carne","linguica","frango","buffet","laranja"];
+  var TOPO=["grelhado","buffet","almoco"];
+  var GALERIA=["grelhado","acompanhamentos","almoco","buffet"];
   /* ============================================== */
 
   function wa(t){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);}
@@ -324,16 +340,30 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
 
   // slides
   var box=document.getElementById("slides"),els=[],dots=null,i=0,tm;
-  TOPO.forEach(function(k){var e=document.createElement("img");e.alt="Comida do Restaurante Paladar";e.referrerPolicy="no-referrer";e.addEventListener("error",function(){tira(e);});e.src=F[k]+"=w900-h1300-k-no";box.appendChild(e);els.push(e);});
+  TOPO.forEach(function(k,index){
+    var image=document.createElement("img");
+    image.alt=F[k].alt;
+    if(index===0) image.fetchPriority="high";
+    image.addEventListener("error",function(){tira(image);});
+    image.src=F[k].src;
+    box.appendChild(image);
+    els.push(image);
+  });
   if(els.length>1){dots=document.createElement("div");dots.className="dots";els.forEach(function(){dots.appendChild(document.createElement("i"));});document.querySelector(".hero").appendChild(dots);}
-  function mostra(n){els.forEach(function(e,k){e.classList.toggle("on",k===n);});if(dots)[].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===n);});clearTimeout(tm);if(els.length>1)tm=setTimeout(prox,5000);}
+  function mostra(n){els.forEach(function(e,k){e.classList.toggle("on",k===n);});if(dots)[].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===n);});clearTimeout(tm);if(els.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)tm=setTimeout(prox,5000);}
   function prox(){if(!els.length)return;i=(i+1)%els.length;mostra(i);}
   function tira(e){var k=els.indexOf(e);if(k<0)return;els.splice(k,1);e.remove();if(dots&&dots.children[k])dots.children[k].remove();if(dots&&els.length<2){dots.remove();dots=null;}if(i>=els.length)i=0;if(els.length)mostra(i);}
   if(els.length)mostra(0);
 
   // galeria
   var gal=document.getElementById("gal");
-  GALERIA.forEach(function(k){var e=document.createElement("img");e.loading="lazy";e.alt="Prato do Restaurante Paladar";e.referrerPolicy="no-referrer";e.onerror=function(){e.remove();};e.src=F[k]+"=w700-h900-k-no";gal.appendChild(e);});
+  GALERIA.forEach(function(k){
+    var image=document.createElement("img");
+    image.loading="lazy";
+    image.alt=F[k].alt;
+    image.src=F[k].src;
+    gal.appendChild(image);
+  });
 
   // horário e status
   var DN=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
