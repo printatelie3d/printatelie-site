@@ -308,9 +308,9 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   var WHATS="5517996718715";
   // Tamanhos e preços da marmita. Preço em reais (ex.: 22 ou 24.5). null = "consultar".
   var MARMITAS=[
-    {nome:"Marmita pequena", desc:"Arroz, feijão, mistura e acompanhamentos", preco:null},
-    {nome:"Marmita média",   desc:"Arroz, feijão, mistura e acompanhamentos", preco:null},
-    {nome:"Marmita grande",  desc:"Arroz, feijão, mistura e acompanhamentos", preco:null}
+    {nome:"Marmita pequena", desc:"Arroz, feijão, mistura e acompanhamentos", preco:20},
+    {nome:"Marmita média",   desc:"Arroz, feijão, mistura e acompanhamentos", preco:25},
+    {nome:"Marmita grande",  desc:"Arroz, feijão, mistura e acompanhamentos", preco:28}
   ];
   var TAXA_ENTREGA=null; // ex.: 0 para grátis, 3 para R$ 3,00; null = não mostra
   // Horário: [abre, fecha] em minutos (11h = 660, 14h = 840). null = fechado.
@@ -478,12 +478,15 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   grupo("pag",function(v){pag=v;document.getElementById("troco").style.display=v==="Dinheiro"?"":"none";});
   function n(){return qtd.reduce(function(a,b){return a+b;},0);}
   function total(){var t=0;for(var k=0;k<MARMITAS.length;k++){if(!qtd[k])continue;if(MARMITAS[k].preco==null)return null;t+=MARMITAS[k].preco*qtd[k];}if(modo==="entrega"&&TAXA_ENTREGA)t+=TAXA_ENTREGA;return t;}
+  // O total só inclui a entrega quando TAXA_ENTREGA tem valor; itens extras nunca entram.
+  function rotuloTotal(){return modo==="entrega"&&TAXA_ENTREGA?"Total com entrega":"Total das marmitas";}
   function upd(){
     [].forEach.call(itens.children,function(el,k){el.querySelector(".n").textContent=qtd[k];el.classList.toggle("on",qtd[k]>0);});
     var r="",t=total();
     MARMITAS.forEach(function(o,k){if(qtd[k])r+='<div class="ln"><span>'+qtd[k]+'× '+o.nome+'</span><b>'+(o.preco!=null?reais(o.preco*qtd[k]):"—")+'</b></div>';});
     if(n()&&modo==="entrega"&&TAXA_ENTREGA!=null)r+='<div class="ln"><span>Entrega</span><b>'+(TAXA_ENTREGA?reais(TAXA_ENTREGA):"grátis")+'</b></div>';
-    r+='<div class="ln tt"><span>Total</span><b>'+(!n()?"—":t==null?"valor no WhatsApp":reais(t))+'</b></div>';
+    else if(n()&&modo==="entrega")r+='<div class="ln"><span>Entrega</span><b>a confirmar</b></div>';
+    r+='<div class="ln tt"><span>'+rotuloTotal()+'</span><b>'+(!n()?"—":t==null?"valor no WhatsApp":reais(t))+'</b></div>';
     document.getElementById("resumo").innerHTML=n()?r:'<div class="vazio">Toque no <b>+</b> para escolher suas marmitas</div>';
     var be=document.getElementById("enviar");be.classList.toggle("off",!n());
     document.getElementById("enviarT").textContent=n()?"Enviar pedido ("+n()+(n()>1?" marmitas":" marmita")+")":"Enviar pedido no WhatsApp";
@@ -500,7 +503,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     L.push("");
     L.push(modo==="entrega"?"🛵 Entrega: "+g("end")+(g("ref")?" (ref.: "+g("ref")+")":""):"🏃 Vou buscar no restaurante");
     L.push("💳 Pagamento: "+pag+(pag==="Dinheiro"&&g("troco")?" · troco para "+(/^[\d.,]+$/.test(g("troco"))?"R$ ":"")+g("troco"):""));
-    if(t!=null)L.push("💰 Total: "+reais(t));
+    if(t!=null)L.push("💰 "+rotuloTotal()+": "+reais(t)+(modo==="entrega"&&TAXA_ENTREGA==null?" (entrega a confirmar)":""));
     if(g("obs"))L.push("📝 Obs.: "+g("obs"));
     if(g("nome"))L.push("","Nome: "+g("nome"));
     L.push("","(pedido feito pelo chaveiro do Paladar)");
