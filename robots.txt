@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /painel
 
 Sitemap: https://printatelie.com.br/sitemap.xml

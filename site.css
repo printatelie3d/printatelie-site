@@ -1,9 +1,9 @@
 /* Print Ateliê: grafite + laranja da marca; a assinatura visual são as "camadas" do P da logo */
-@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fontes/fredoka-500.woff2) format("woff2")}
-@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fontes/fredoka-600.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fontes/poppins-400.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fontes/poppins-500.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fontes/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fontes/fredoka-500.woff2?v=2112) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fontes/fredoka-600.woff2?v=2112) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fontes/poppins-400.woff2?v=2112) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fontes/poppins-500.woff2?v=2112) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fontes/poppins-600.woff2?v=2112) format("woff2")}
 :root{color-scheme:light;--graf:#1E2230;--graf2:#2A3042;--lar:#FF6A2B;--ama:#FFB627;--papel:#fff;--areia:#F3F1EE;--linha:#DEDBD6;--txt:#1E2230;--sub:#5A5F6E;--claro:#F6F1EA;--zap:#1FA855;
 --t:Fredoka,"Trebuchet MS",system-ui,sans-serif;--c:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}

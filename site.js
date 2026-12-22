@@ -5,7 +5,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const real = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const zap = m => "https://wa.me/" + window.WHATSAPP + "?text=" + encodeURIComponent(m);
 const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const foto = n => "fotos/" + n + ".webp";
+// Trocar a versão aqui e nos links do index.html quando mudar foto, estilo ou lista de produtos.
+const V = "?v=2112";
+const foto = n => "fotos/" + n + ".webp" + V;
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Natal aparece só de 1/10 a 25/12 */
@@ -33,7 +35,7 @@ let cat = "", termo = "", tudo = false;
 const LIMITE = 12;
 $("#cats").innerHTML = '<button type="button" class="todos" data-c="" aria-pressed="true"><span><i></i><i></i><i></i></span>Tudo</button>' +
   C.map(c => `<button type="button" data-c="${c.id}" aria-pressed="false"><span style="background-image:url(${foto(c.foto)})"></span>${esc(c.nome)}</button>`).join("");
-const cartao = p => `<article class="peca" data-id="${p.id}"><div class="foto">${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ""}<img src="${foto(p.fotos[0])}" alt="${esc(p.nome)}" width="800" height="1000" loading="lazy">${p.video && !calmo ? `<video data-src="videos/${p.video}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}</div><h3><button type="button">${esc(p.nome)}</button></h3>${preco(p)}</article>`;
+const cartao = p => `<article class="peca" data-id="${p.id}"><div class="foto">${p.selo ? `<span class="selo">${esc(p.selo)}</span>` : ""}<img src="${foto(p.fotos[0])}" alt="${esc(p.nome)}" width="800" height="1000" loading="lazy">${p.video && !calmo ? `<video data-src="videos/${p.video}.mp4${V}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}</div><h3><button type="button">${esc(p.nome)}</button></h3>${preco(p)}</article>`;
 const olho = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: dentro }) => {
   if (dentro) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add("toca")).catch(() => {}); } else v.pause();
 }), { threshold: .6 }) : null;
@@ -63,7 +65,7 @@ const numero = v => Math.min(999, Math.max(1, parseInt(v, 10) || 1));
 function abre(id) {
   const p = P.find(x => x.id === id); if (!p) return;
   const midias = p.fotos.map(f => `<img src="${foto(f)}" alt="${esc(p.nome)}">`);
-  if (p.video) midias.push(`<video src="videos/${p.video}.mp4" muted loop playsinline controls preload="metadata" aria-label="Vídeo: ${esc(p.nome)}"></video>`);
+  if (p.video) midias.push(`<video src="videos/${p.video}.mp4${V}" muted loop playsinline controls preload="metadata" aria-label="Vídeo: ${esc(p.nome)}"></video>`);
   folha.innerHTML = `<form method="dialog"><button class="fecha">Fechar</button></form><div class="dentro">
     <div class="galeria"><div class="rolo" tabindex="0" aria-label="Fotos">${midias.join("")}</div>${midias.length > 1 ? `<div class="minis">${p.fotos.map((f, i) => `<button type="button" style="background-image:url(${foto(f)})" aria-label="Foto ${i + 1}" aria-current="${!i}"></button>`).join("")}${p.video ? '<button type="button" style="background:#1E2230;color:#fff;font-size:13px;font-weight:600" aria-label="Vídeo" aria-current="false">Vídeo</button>' : ""}</div>` : ""}</div>
     <form class="ficha" id="ficha"><h2 id="p-nome">${esc(p.nome)}</h2><div id="p-preco">${preco(p)}</div><p>${esc(p.desc)}</p>
