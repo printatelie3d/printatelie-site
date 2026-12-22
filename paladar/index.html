@@ -90,6 +90,10 @@ h2 em{font-style:normal;color:var(--lar)}
 .ped:before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(253,110,15,.35),transparent 70%)}
 .ped h2{color:var(--creme);position:relative}
 .ped p.sub{font-size:13px;opacity:.75;margin:4px 0 14px;position:relative}
+.fatos{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;position:relative}
+.fatos div{padding:9px 12px 10px;border-radius:12px;background:rgba(253,110,15,.14);border:1px solid rgba(253,110,15,.4)}
+.fatos small{display:block;font-size:11.5px;opacity:.75}
+.fatos b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;color:var(--ouro)}
 .lab{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:14px 0 8px;font-weight:600}
 .opts{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:14px;background:rgba(255,244,230,.06);border:1.5px solid rgba(255,244,230,.14);text-align:left;transition:border-color .15s,background .15s}
@@ -205,7 +209,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   <div class="dest">
     <div class="d"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="6"/><path d="M3 4v6a2 2 0 002 2M5 4v16M21 4c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v7"/></svg></div><b>Self-service</b><span>comida caseira todo dia</span></div>
     <div class="d"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M3 12h18M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div><b>Marmitex</b><span>para levar ou receber</span></div>
-    <div class="d"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 6h9v8M12 9h4l3.5 4.5V17"/></svg></div><b>Delivery</b><span>chega quentinha</span></div>
+    <div class="d"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 6h9v8M12 9h4l3.5 4.5V17"/></svg></div><b>Delivery</b><span id="entCard">chega quentinha</span></div>
   </div>
 </section>
 
@@ -220,6 +224,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   <div class="ped">
     <h2>Monte seu <em style="color:var(--lar)">pedido</em></h2>
     <p class="sub">Escolha quantas quiser de cada tamanho. O pedido chega pronto no nosso WhatsApp.</p>
+    <div class="fatos" id="fatos"></div>
 
     <div class="lab">1 · Marmitas</div>
     <div class="itens" id="itens"></div>
@@ -312,10 +317,11 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     {nome:"Marmita média",   desc:"Arroz, feijão, mistura e acompanhamentos", preco:25},
     {nome:"Marmita grande",  desc:"Arroz, feijão, mistura e acompanhamentos", preco:28}
   ];
-  var TAXA_ENTREGA=null; // ex.: 0 para grátis, 3 para R$ 3,00; null = não mostra
+  var TAXA_ENTREGA=0; // 0 = grátis, 3 = R$ 3,00, null = "a confirmar"
+  var CIDADE_ENTREGA="Ouroeste"; // cidade onde vale a taxa acima
   // Horário: [abre, fecha] em minutos (11h = 660, 14h = 840). null = fechado.
   var HOR=[null,[660,840],[660,840],[660,840],[660,840],[660,840],[660,840]]; // dom..sáb
-  var ULTIMO_PEDIDO=810; // 13h30: aviso "peça até"
+  var ULTIMO_PEDIDO=810; // aceita pedido até 13h30 (13 × 60 + 30)
   // Fotos fornecidas pelo Paladar e hospedadas neste site.
   var F={
     grelhado:{src:"../midia-clientes/paladar/prato-com-grelhado.webp",alt:"Prato do Paladar com carne grelhada e acompanhamentos"},
@@ -323,23 +329,32 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     acompanhamentos:{src:"../midia-clientes/paladar/prato-com-acompanhamentos.webp",alt:"Prato com carne, arroz e acompanhamentos"},
     almoco:{src:"../midia-clientes/paladar/almoco-no-paladar.webp",alt:"Almoço servido no Paladar com arroz, salada e acompanhamentos"}
   };
+  // anim/dura: versão animada (imagem) e tempo em ms, para quando o celular barra o vídeo automático.
   var MIDIAS=[
     F.grelhado,
-    {src:"../midia-clientes/paladar/video-prato-da-casa.mp4",poster:"../midia-clientes/paladar/video-prato-da-casa-capa.webp",alt:"Prato da casa",video:true},
+    {src:"../midia-clientes/paladar/video-prato-da-casa.mp4",poster:"../midia-clientes/paladar/video-prato-da-casa-capa.webp",anim:"../midia-clientes/paladar/video-prato-da-casa-animado.webp",dura:8300,alt:"Prato da casa",video:true},
     F.buffet,
     F.acompanhamentos,
-    {src:"../midia-clientes/paladar/video-almoco.mp4",poster:"../midia-clientes/paladar/video-almoco-capa.webp",alt:"Almoço no Paladar",video:true},
+    {src:"../midia-clientes/paladar/video-almoco.mp4",poster:"../midia-clientes/paladar/video-almoco-capa.webp",anim:"../midia-clientes/paladar/video-almoco-animado.webp",dura:11700,alt:"Almoço no Paladar",video:true},
     F.almoco
   ];
   /* ============================================== */
 
   function wa(t){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);}
   function reais(v){return "R$ "+v.toFixed(2).replace(".",",");}
+  var entregaTxt=TAXA_ENTREGA==null?"a confirmar":(TAXA_ENTREGA?reais(TAXA_ENTREGA):"grátis")+" em "+CIDADE_ENTREGA;
+
+  // iPhone em pouca energia não deixa vídeo começar sozinho e desenha um ▶ por cima. Quando o play é
+  // barrado, os vídeos viram imagem animada, que roda sem o cliente tocar em nada.
+  var videoBarrado=false;
+  function baixarAnimacao(m){
+    if(!m.pedido)m.pedido=fetch(m.anim).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();});
+    return m.pedido;
+  }
 
   // Um carrossel para o topo e outro para a galeria, ativos só quando visíveis.
   function montarCarrossel(container, stage){
-    var reduzMovimento=matchMedia("(prefers-reduced-motion: reduce)");
-    var atual=0,temporizador=null,visivel=false,pausado=reduzMovimento.matches,versao=0;
+    var atual=0,temporizador=null,visivel=false,pausado=false,versao=0;
     var elementos=[],falhas=[],indicadores=[];
     var controles=document.createElement("div");
     controles.className="media-tools";
@@ -369,6 +384,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
       }else{e.alt=m.alt;if(index===0&&stage.id==="slides")e.fetchPriority="high";}
       e.src=m.src;
       e.addEventListener("error",function(){
+        if(elementos[index]!==e)return;
         falhas[index]=true;if(index===atual)mostrar(atual+1);
       });
       stage.appendChild(e);elementos.push(e);
@@ -383,21 +399,39 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
       clearTimeout(temporizador);
       temporizador=setTimeout(function(){mostrar(atual+1);},ms);
     }
+    function virarImagem(k){
+      var v=elementos[k],i=document.createElement("img");
+      i.alt=MIDIAS[k].alt;i.src=MIDIAS[k].poster;i.setAttribute("aria-hidden",String(k!==atual));
+      stage.replaceChild(i,v);elementos[k]=i;
+      if(k===atual){i.getBoundingClientRect();i.className="on";}
+    }
     function reproduzir(){
       versao++;var tentativa=versao;
       clearTimeout(temporizador);
       var ativo=visivel&&!document.hidden&&!pausado&&!falhas.every(Boolean);
-      elementos.forEach(function(e,k){if(e.tagName==="VIDEO"&&(!ativo||k!==atual))e.pause();});
+      elementos.forEach(function(e,k){
+        if(!MIDIAS[k].video)return;
+        if(e.tagName==="VIDEO"){if(videoBarrado)virarImagem(k);else if(!ativo||k!==atual)e.pause();}
+        else if(e.src.indexOf("blob:")===0){URL.revokeObjectURL(e.src);e.src=MIDIAS[k].poster;}
+      });
       if(!ativo)return;
-      var e=elementos[atual];
-      if(e.tagName!=="VIDEO"){agendar(5000);return;}
+      var e=elementos[atual],m=MIDIAS[atual];
+      if(e.tagName!=="VIDEO"){
+        agendar(m.video?15000:5000);
+        if(m.video)baixarAnimacao(m).then(function(b){
+          if(tentativa!==versao)return;
+          e.src=URL.createObjectURL(b);agendar(m.dura);
+        }).catch(function(){m.pedido=null;if(tentativa===versao)agendar(5000);});
+        return;
+      }
       // O vídeo termina antes da próxima foto. O limite evita travar em falhas de rede.
       agendar(45000);
       var play=e.play();
       if(play)play.then(function(){
         if(tentativa!==versao&&(!visivel||document.hidden||pausado||e!==elementos[atual]))e.pause();
-      }).catch(function(){
-        if(tentativa===versao)agendar(5000);
+      }).catch(function(erro){
+        if(erro&&erro.name==="NotAllowedError"){videoBarrado=true;reproduzir();}
+        else if(tentativa===versao)agendar(5000);
       });
     }
     function mostrar(index){
@@ -426,7 +460,6 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
       if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();mostrar(atual+(e.key==="ArrowRight"?1:-1));}
     });
     document.addEventListener("visibilitychange",reproduzir);
-    reduzMovimento.addEventListener("change",function(e){pausado=e.matches;atualizarBotao();reproduzir();});
     if("IntersectionObserver" in window){
       new IntersectionObserver(function(entries){visivel=entries[0].isIntersecting;reproduzir();},{threshold:.25}).observe(container);
     }else{visivel=true;}
@@ -440,7 +473,10 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   function hm(m){var h=Math.floor(m/60),mi=m%60;return h+"h"+(mi?String(mi).padStart(2,"0"):"");}
   var now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
   var h="";[1,2,3,4,5,6,0].forEach(function(k){var x=HOR[k];h+='<div class="hr'+(k===d?' hoje':'')+(x?'':' fx')+'"><span>'+DN[k]+(k===d?' · hoje':'')+'</span><b>'+(x?hm(x[0])+' – '+hm(x[1]):'Fechado')+'</b></div>';});
+  h+='<div class="hr hoje"><span>Pedidos de marmita</span><b>até '+hm(ULTIMO_PEDIDO)+'</b></div>';
   document.getElementById("horarios").innerHTML=h;
+  document.getElementById("fatos").innerHTML='<div><small>Entrega</small><b>'+entregaTxt+'</b></div><div><small>Pedidos</small><b>até '+hm(ULTIMO_PEDIDO)+'</b></div>';
+  if(TAXA_ENTREGA!=null)document.getElementById("entCard").textContent=entregaTxt;
   function proxAbre(){for(var k=0;k<8;k++){var dd=(d+k)%7,x=HOR[dd];if(!x)continue;if(k===0&&m>=x[0])continue;return (k===0?"hoje":k===1?"amanhã":DN[dd].toLowerCase())+" às "+hm(x[0]);}return "";}
   var hoje=HOR[d],aberto=hoje&&m>=hoje[0]&&m<hoje[1],txt=aberto?"Aberto agora · almoço até "+hm(hoje[1]):"Fechado · abre "+proxAbre();
   var s=document.getElementById("status");s.querySelector("span").textContent=txt;if(!aberto)s.classList.add("fechado");
@@ -451,8 +487,8 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
   if(hoje&&m>=hoje[0]-90&&m<hoje[1]){
     rl.hidden=false;
     if(m<hoje[0]){document.getElementById("relIc").textContent="⏰";document.getElementById("relT").textContent="Já pode fazer seu pedido!";document.getElementById("relS").textContent="O almoço começa às "+hm(hoje[0])+". Garanta sua marmita.";document.getElementById("relBar").style.width="8%";}
-    else{var falta=Math.max(0,ULTIMO_PEDIDO-m);document.getElementById("relT").textContent=falta>0?"Almoço saindo agora 🔥":"Últimos minutos do almoço";
-      document.getElementById("relS").textContent=falta>0?"Peça até "+hm(ULTIMO_PEDIDO)+" · faltam "+(falta>=60?Math.floor(falta/60)+"h"+String(falta%60).padStart(2,"0"):falta+" min"):"Chame no WhatsApp para ver se ainda dá tempo";
+    else{var falta=Math.max(0,ULTIMO_PEDIDO-m);document.getElementById("relT").textContent=falta>0?"Almoço saindo agora 🔥":"Pedidos de hoje encerrados";
+      document.getElementById("relS").textContent=falta>0?"Peça até "+hm(ULTIMO_PEDIDO)+" · faltam "+(falta>=60?Math.floor(falta/60)+"h"+String(falta%60).padStart(2,"0"):falta+" min"):"Aceitamos até "+hm(ULTIMO_PEDIDO)+". O restaurante fica aberto até "+hm(hoje[1])+".";
       document.getElementById("relBar").style.width=Math.min(100,(m-hoje[0])/(hoje[1]-hoje[0])*100)+"%";}
   }
 
@@ -484,7 +520,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     [].forEach.call(itens.children,function(el,k){el.querySelector(".n").textContent=qtd[k];el.classList.toggle("on",qtd[k]>0);});
     var r="",t=total();
     MARMITAS.forEach(function(o,k){if(qtd[k])r+='<div class="ln"><span>'+qtd[k]+'× '+o.nome+'</span><b>'+(o.preco!=null?reais(o.preco*qtd[k]):"—")+'</b></div>';});
-    if(n()&&modo==="entrega"&&TAXA_ENTREGA!=null)r+='<div class="ln"><span>Entrega</span><b>'+(TAXA_ENTREGA?reais(TAXA_ENTREGA):"grátis")+'</b></div>';
+    if(n()&&modo==="entrega"&&TAXA_ENTREGA!=null)r+='<div class="ln"><span>Entrega em '+CIDADE_ENTREGA+'</span><b>'+(TAXA_ENTREGA?reais(TAXA_ENTREGA):"grátis")+'</b></div>';
     else if(n()&&modo==="entrega")r+='<div class="ln"><span>Entrega</span><b>a confirmar</b></div>';
     r+='<div class="ln tt"><span>'+rotuloTotal()+'</span><b>'+(!n()?"—":t==null?"valor no WhatsApp":reais(t))+'</b></div>';
     document.getElementById("resumo").innerHTML=n()?r:'<div class="vazio">Toque no <b>+</b> para escolher suas marmitas</div>';
@@ -503,7 +539,7 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     L.push("");
     L.push(modo==="entrega"?"🛵 Entrega: "+g("end")+(g("ref")?" (ref.: "+g("ref")+")":""):"🏃 Vou buscar no restaurante");
     L.push("💳 Pagamento: "+pag+(pag==="Dinheiro"&&g("troco")?" · troco para "+(/^[\d.,]+$/.test(g("troco"))?"R$ ":"")+g("troco"):""));
-    if(t!=null)L.push("💰 "+rotuloTotal()+": "+reais(t)+(modo==="entrega"&&TAXA_ENTREGA==null?" (entrega a confirmar)":""));
+    if(t!=null)L.push("💰 "+rotuloTotal()+": "+reais(t)+(modo==="entrega"?" (entrega "+entregaTxt+")":""));
     if(g("obs"))L.push("📝 Obs.: "+g("obs"));
     if(g("nome"))L.push("","Nome: "+g("nome"));
     L.push("","(pedido feito pelo chaveiro do Paladar)");
