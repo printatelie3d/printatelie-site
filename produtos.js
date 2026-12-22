@@ -1,161 +1,148 @@
 /* ============================================================
-   CATÁLOGO PRINT ATELIÊ 3D — edite só este arquivo
+   CATÁLOGO PRINT ATELIÊ — edite só este arquivo
    ------------------------------------------------------------
-   fotos:  arquivos da pasta img/ (a 1ª é a capa do card)
-   preco:  texto exibido ("R$ 34,90", "a partir de R$ 5,00", "Pedir cotação")
-   inclui: texto curto embaixo do preço ("3 unidades", "com vela LED")
-   links:  cole o link do anúncio. Vazio "" = o botão não aparece.
-   status: "disponivel" | "encomenda" | "breve"
-   etiqueta: selo no card ("Novo", "Mais vendido"...) ou ""
+   preco:     número (10 = R$ 10,00). null = "Sob consulta"
+   aPartir:   true mostra "a partir de" antes do preço
+   opcoes:    tamanhos ou versões com preço próprio
+   campos:    o que perguntar ao cliente: "nome", "cor", "logo"
+   fotos:     arquivos da pasta fotos/ (a 1ª é a capa)
+   video:     arquivo da pasta videos/ (opcional)
+   selo:      texto curto na capa ("Novo", "Mais pedido") ou ""
+   temporada: "natal" some sozinho do site de 26/12 a 30/09
+   A ordem da lista é a ordem do site.
    ============================================================ */
 window.WHATSAPP = "5517981353757";
 window.INSTAGRAM = "printatelie3d";
 
-window.CATEGORIAS = ["Natal", "Cozinha", "Decoração", "Personalizados"];
+window.CATEGORIAS = [
+  { id: "chaveiros",  nome: "Chaveiros",        foto: "chaveiro-nome-1" },
+  { id: "fe",         nome: "Fé",               foto: "kit-ele-vive-1" },
+  { id: "casa",       nome: "Casa",             foto: "adega-1" },
+  { id: "gamer",      nome: "Gamer",            foto: "suporte-neon-2" },
+  { id: "divertidos", nome: "Divertidos",       foto: "bichinhos-1" },
+  { id: "marca",      nome: "Com a sua marca",  foto: "fazan-1" },
+  { id: "natal",      nome: "Natal",            foto: "natal-kit-1" }
+];
 
 window.PRODUTOS = [
-  {
-    id: "presepio-luminoso", nome: "Presépio Luminoso", categoria: "Natal",
-    preco: "R$ 99,90", inclui: "luminária 19 cm · vela LED", status: "encomenda", etiqueta: "Destaque",
-    descricao: "Sagrada Família numa estrebaria iluminada por dentro com vela LED de luz quente. Peça de 19 cm que vira o centro da decoração de Natal.",
-    fotos: ["img/presepio.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "papai-noel-fogueira", nome: "Papai Noel na Fogueira", categoria: "Natal",
-    preco: "R$ 69,90", inclui: "luminária 11 cm · vela LED", status: "encomenda", etiqueta: "Mais pedido",
-    descricao: "Papai Noel e a rena se aquecendo na fogueira, com vela LED que acende de verdade. Colorido e cheio de detalhes.",
-    fotos: ["img/papai-noel.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "guirlanda-pinheiros", nome: "Guirlanda de Pinheiros", categoria: "Natal",
-    preco: "R$ 49,90", inclui: "para porta ou parede", status: "encomenda", etiqueta: "",
-    descricao: "Guirlanda com pinheiros, azevinho e laço dourado. Leve, não desbota e dura vários Natais.",
-    fotos: ["img/guirlanda.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "tigelas-arvore", nome: "Tigelas Árvore de Natal", categoria: "Cozinha",
-    preco: "R$ 34,90", inclui: "3 unidades · empilháveis", status: "encomenda", etiqueta: "",
-    descricao: "Tigelas em formato de árvore para servir biscoitos, doces e petiscos na ceia. Empilham para guardar.",
-    fotos: ["img/tigelas.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "porta-copos-natalino", nome: "Porta-copos Natalino", categoria: "Cozinha",
-    preco: "R$ 39,90", inclui: "4 unidades", status: "encomenda", etiqueta: "",
-    descricao: "Jogo de porta-copos com flocos de neve em relevo, em vermelho e verde. Protege a mesa e decora.",
-    fotos: ["img/porta-copos.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "cortadores-biscoito", nome: "Cortadores de Biscoito de Natal", categoria: "Cozinha",
-    preco: "R$ 39,90", inclui: "kit com 7 modelos", status: "encomenda", etiqueta: "",
-    descricao: "Boneco de neve, Mamãe Noel, Papai Noel, árvore, rena, boneco de gengibre e bola. Lavar à mão.",
-    fotos: ["img/cortadores.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "placa-feliz-natal", nome: "Placa Feliz Natal", categoria: "Decoração",
-    preco: "R$ 24,90", inclui: "13 × 14 cm · decoração de mesa", status: "encomenda", etiqueta: "",
-    descricao: "Letreiro Feliz Natal com floco de neve, para mesa, aparador ou estante. Escolha a cor.",
-    fotos: ["img/placa-feliz-natal.jpg"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "sagrada-familia-abraco", nome: "Sagrada Família Abraço", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "peça de mesa", status: "encomenda", etiqueta: "Em alta",
-    descricao: "Maria, José e o Menino Jesus num abraço, em traço suave e moderno. Lindo para a mesa da ceia ou para presentear.",
-    fotos: ["https://stlflix.b-cdn.net/Holy_Family_Embrace_thumb_EN_f2ad7d9706.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "anjo-da-guarda-luminaria", nome: "Anjo da Guarda Luminoso", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "luminária · vela LED", status: "encomenda", etiqueta: "Em alta",
-    descricao: "Anjo com asas abertas e luz quente por dentro. Decoração de Natal que também vira presente o ano todo.",
-    fotos: ["https://stlflix.b-cdn.net/Guardian_Angel_Table_Lamp_thumb_EN_641f3316f5.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "papai-noel-fofinho", nome: "Papai Noel Fofinho", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "Em alta",
-    descricao: "Papai Noel sentadinho, com barba texturizada e cores vivas. Fofo para estante e mesa.",
-    fotos: ["https://stlflix.b-cdn.net/Jolly_Santa_thumb_EN_d77e9277a7.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "papai-noel-joao-bobo", nome: "Papai Noel João-Bobo", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "balança e volta", status: "encomenda", etiqueta: "",
-    descricao: "Papai Noel que balança e sempre volta a ficar em pé. As crianças adoram.",
-    fotos: ["https://stlflix.b-cdn.net/Roly_Poly_Santa_thumb_EN_59f8361aa9.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "rena-aconchegante", nome: "Rena Aconchegante", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "",
-    descricao: "Rena de cachecol com cara de inverno aconchegante. Combina com o Papai Noel e o pinguim.",
-    fotos: ["https://stlflix.b-cdn.net/Cozy_Reindeer_thumb_EN_eae6c2e353.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "pinguim-cachecol", nome: "Pinguim de Cachecol", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "",
-    descricao: "Pinguim de cachecol listrado, pronto para o frio do Natal.",
-    fotos: ["https://stlflix.b-cdn.net/Scarfed_Penguinthumb_EN_601479db11.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "arvore-luminosa", nome: "Árvore Luminosa", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "luminária · vela LED", status: "encomenda", etiqueta: "",
-    descricao: "Árvore de Natal vazada com luz por dentro. Deixa o ambiente quentinho à noite.",
-    fotos: ["https://stlflix.b-cdn.net/Luminous_Treethumb_EN_69b076dac0.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "gatinho-na-arvore", nome: "Gatinho na Árvore", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "",
-    descricao: "Gatinho travesso derrubando a árvore de Natal. Presente divertido para quem tem gato.",
-    fotos: ["https://stlflix.b-cdn.net/Tree_Trouble_Kittythumb_EN_59134567ff.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "caixinha-presente-clicker", nome: "Caixinha de Presente Clicker", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "lembrancinha", status: "encomenda", etiqueta: "",
-    descricao: "Caixinha de presente com tampa que salta e faz clique. Lembrancinha de Natal para turma e equipe.",
-    fotos: ["https://stlflix.b-cdn.net/Pop_Up_Gift_Box_Clickers_thumb_EN_fd23ce5182.png?width=700"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "rena-natalina", nome: "Rena Natalina", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "Em alta",
-    descricao: "Rena estilizada em peças que se encaixam. Uma das decorações mais impressas deste Natal.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/US54e683eb15165c/design/2025-11-16_c540fbdd15f248.png?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "boneco-neve-trico", nome: "Boneco de Neve de Tricô", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "textura de tricô", status: "encomenda", etiqueta: "Em alta",
-    descricao: "Boneco de neve com textura que parece tricô de verdade. Charmoso e diferente.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/USc4a59b1ad325a4/design/2026-01-07_be94d1ede31bf.jpg?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "papai-noel-trico", nome: "Papai Noel de Tricô", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "textura de tricô", status: "encomenda", etiqueta: "",
-    descricao: "Papai Noel com textura de tricô, da mesma coleção do boneco de neve.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/US1055211aa4ec0e/design/b9bd688881594935.jpg?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "arvore-minimalista", nome: "Árvore de Natal Minimalista", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "decoração de mesa", status: "encomenda", etiqueta: "Novo",
-    descricao: "Árvore em linhas simples, estilo escandinavo. Para quem prefere uma decoração clean.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/USe11a183eb1e66c/design/ecf8cf92cb6b63fa.png?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "presepio-decorativo", nome: "Presépio Decorativo", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "peça de mesa", status: "encomenda", etiqueta: "Novo",
-    descricao: "Presépio em silhueta com estrela, para a mesa ou o aparador.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/US8adad954d65a5/design/cd417df487b05d75.png?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "casinha-velas", nome: "Casinha para Velas", categoria: "Natal",
-    preco: "Pedir cotação", inclui: "para vela LED", status: "encomenda", etiqueta: "",
-    descricao: "Casinha de inverno com janelas vazadas. Coloque uma vela LED e veja as janelas acenderem.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/US466e10851041fe/design/2025-10-16_8a2f49e9580db8.png?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "enfeite-nomes-familia", nome: "Enfeite com Nomes da Família", categoria: "Personalizados",
-    preco: "Pedir cotação", inclui: "com os nomes que você quiser", status: "encomenda", etiqueta: "Personalizado",
-    descricao: "Enfeite para a árvore com o nome de cada pessoa da família. Presente com a cara de quem recebe.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/USa1ba4a33679723/design/2025-11-27_7899ead25e3c98.jpg?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  },
-  {
-    id: "tubo-presente-dinheiro", nome: "Tubo-Desafio para Dar Dinheiro", categoria: "Personalizados",
-    preco: "Pedir cotação", inclui: "presente criativo", status: "encomenda", etiqueta: "",
-    descricao: "Tubo-quebra-cabeça para esconder dinheiro ou vale-presente. Só abre quem resolve o desafio.",
-    fotos: ["https://makerworld.bblmw.com/makerworld/model/USdf45a96e188478/design/2025-11-21_8fee0caa71576.jpg?x-oss-process=image/resize,w_700/format,webp"], links: { mercadolivre: "", shopee: "", tiktok: "" }
-  }
+  { id: "kit-ele-vive", nome: "Kit Ele Vive", cat: "fe", preco: 85, selo: "Mais pedido", campos: ["cor"],
+    desc: "O conjunto completo para a mesa ou o aparador: letreiro Ele Vive com a coroa de espinhos, Mini Jesus sentado e bandeja com pés.",
+    fotos: ["kit-ele-vive-1", "placa-ele-vive-1", "mini-jesus-1"] },
+
+  { id: "chaveiro-nome", nome: "Chaveiro com nome", cat: "chaveiros", preco: 10, selo: "", campos: ["nome", "cor"],
+    desc: "O nome em relevo com a florzinha, na cor que você escolher. Bom para mochila, lembrancinha e presente de turma.",
+    fotos: ["chaveiro-nome-1", "chaveiro-nome-2"] },
+
+  { id: "suporte-neon", nome: "Suporte gamer neon", cat: "gamer", preco: 250, selo: "Destaque", campos: ["nome", "cor"],
+    desc: "Guarda dois controles e o headset num cenário de palmeiras. A plaquinha da frente leva o seu nick.",
+    fotos: ["suporte-neon-2", "suporte-neon-1", "suporte-neon-3"] },
+
+  { id: "adega", nome: "Adega empilhável", cat: "casa", preco: null, selo: "Novo", campos: ["cor"], video: "adega",
+    desc: "Módulos que se encaixam e crescem junto com a coleção de vinhos. Comece com um e aumente quando quiser.",
+    fotos: ["adega-1", "adega-2"] },
+
+  { id: "bandeja-senhor", nome: "Bandeja O Senhor te abençoe", cat: "fe", preco: 50, selo: "", campos: ["cor"],
+    desc: "Bandeja canelada com pés e a frase “O Senhor te abençoe e te guarde”. Na foto, com o letreiro de nome, vendido à parte.",
+    fotos: ["bandeja-senhor-1"] },
+
+  { id: "bichinhos", nome: "Bichinho que aperta a barriga", cat: "divertidos", preco: null, selo: "Novo", campos: ["cor"], video: "bichinhos",
+    desc: "Aperte a barriguinha e os olhos se mexem. Tem raposa, gatinha, porquinho, vaquinha e coruja.",
+    fotos: ["bichinhos-1", "bichinhos-2", "bichinhos-3", "bichinhos-4"] },
+
+  { id: "kit-bancada", nome: "Kit bancada para banheiro", cat: "casa", preco: null, selo: "Novo", campos: ["cor"], video: "kit-bancada",
+    desc: "Porta-escova com divisória, saboneteira com grade, potes com tampa e a base que organiza tudo.",
+    fotos: ["kit-bancada-1", "kit-bancada-2", "kit-bancada-3"] },
+
+  { id: "cobra", nome: "Cobra articulada gigante", cat: "divertidos", preco: 100, selo: "", campos: ["cor"],
+    desc: "Toda articulada, enrola no braço e não larga mais. Na foto, em azul com brilho holográfico.",
+    fotos: ["cobra-1", "cobra-2"] },
+
+  { id: "suporte-controles", nome: "Suporte para dois controles", cat: "gamer", preco: 20, selo: "", campos: ["cor"],
+    desc: "Deixa os dois controles em pé e fora da bagunça. Escolha a cor da estrutura e a do contorno.",
+    fotos: ["suporte-controles-1", "suporte-controles-2", "suporte-controles-3"] },
+
+  { id: "porta-chaves-marca", nome: "Porta-chaves com a sua marca", cat: "marca", preco: 35, aPartir: true, selo: "", campos: ["logo", "cor"],
+    desc: "Placa com a sua logo, a sua frase e ganchos para chaves. O preço muda com o tamanho e a quantidade de ganchos.",
+    fotos: ["comufer-1", "comufer-2", "delta-2"] },
+
+  { id: "logo-balcao", nome: "Logo de balcão", cat: "marca", preco: 89.9, aPartir: true, selo: "", campos: ["logo", "cor"],
+    desc: "A sua logo em relevo, com base, para o balcão, a recepção ou a mesa posta. Preço da peça de 20 cm.",
+    fotos: ["fazan-1", "fazan-2"] },
+
+  { id: "letreiro-nome", nome: "Letreiro com o seu nome", cat: "casa", preco: 30, selo: "", campos: ["nome", "cor"],
+    desc: "O nome em letras grossas que param em pé. Fica bem na estante, na mesa do escritório ou no quarto.",
+    fotos: ["letreiro-nome-1", "bandeja-senhor-1"] },
+
+  { id: "salsicha", nome: "Salsicha porta-papel-toalha", cat: "casa", preco: null, selo: "Novo", campos: ["cor"], video: "salsicha",
+    desc: "O rolo é o corpo do cachorro. Segura o papel, enfeita a cozinha e trabalha de graça.",
+    fotos: ["salsicha-1", "salsicha-2"] },
+
+  { id: "mini-jesus", nome: "Mini Jesus sentado", cat: "fe", preco: 15, selo: "", campos: [],
+    desc: "Com 7 cm, senta na beira do monitor, da estante ou do letreiro. Vai com o cartão de mensagem.",
+    fotos: ["mini-jesus-1", "kit-ele-vive-1"] },
+
+  { id: "estrela", nome: "Estrela flexível", cat: "divertidos", preco: 60, selo: "", campos: ["cor"],
+    desc: "Dobra, estica e volta ao lugar, boa para as mãos inquietas. Na foto, na cor holográfica.",
+    fotos: ["estrela-1", "estrela-2"] },
+
+  { id: "placa-ele-vive", nome: "Letreiro Ele Vive", cat: "fe", preco: 30, selo: "", campos: ["cor"],
+    desc: "Letreiro com a coroa de espinhos, para mesa, estante ou aparador.",
+    fotos: ["placa-ele-vive-1", "placa-ele-vive-2"] },
+
+  { id: "gato", nome: "Gato e passarinho porta-papel", cat: "casa", preco: null, selo: "Novo", campos: ["cor"], video: "gato",
+    desc: "O gato nunca alcança o passarinho, e o papel-toalha fica sempre à mão.",
+    fotos: ["gato-1", "gato-2"] },
+
+  { id: "papel", nome: "Porta-papel com rolo reserva", cat: "casa", preco: null, selo: "Novo", campos: ["cor"], video: "papel",
+    desc: "Um rolo em uso e outro esperando a vez. Ninguém mais fica sem papel.",
+    fotos: ["papel-1", "papel-2"] },
+
+  { id: "copinhos", nome: "Copinho de café com nome", cat: "chaveiros", preco: null, selo: "", campos: ["nome"],
+    desc: "Miniatura de copo de café com o nome de cada pessoa na luva. Lembrancinha para equipe, turma ou festa.",
+    fotos: ["copinhos-1"] },
+
+  { id: "mao-joias", nome: "Mão porta-joias", cat: "casa", preco: null, selo: "", campos: ["cor"],
+    desc: "Anéis nos dedos, pulseiras no pulso e o resto na base. Para a penteadeira ou a vitrine da loja.",
+    fotos: ["mao-joias-1"] },
+
+  { id: "expositor-pet", nome: "Expositor giratório de chaveiros", cat: "marca", preco: null, selo: "", campos: ["logo", "cor"],
+    desc: "Expositor de balcão com oito braços, com a base no tema da loja. Ideal para petshop, academia e lanchonete.",
+    fotos: ["expositor-pet-1", "expositor-pet-3", "expositor-pet-2", "delta-3"] },
+
+  { id: "natal-kit", nome: "Kit decorativo de Natal", cat: "natal", temporada: "natal", preco: 44.9, selo: "", campos: [],
+    desc: "Árvore, boneco de neve, rena, letreiro Feliz Natal e a bandeja para reunir tudo.",
+    fotos: ["natal-kit-1", "natal-kit-2"] },
+
+  { id: "natal-noel", nome: "Papai Noel na fogueira", cat: "natal", temporada: "natal", preco: 69.9, selo: "", campos: [],
+    desc: "Papai Noel e a rena em volta da fogueira, com vela LED que acende de verdade.",
+    fotos: ["natal-noel-1", "natal-noel-2"] },
+
+  { id: "natal-estrela", nome: "Presépio na estrela", cat: "natal", temporada: "natal", selo: "", campos: ["cor"],
+    opcoes: [{ nome: "9,5 cm", preco: 20 }, { nome: "20 cm", preco: 65 }],
+    desc: "Maria, José e o Menino Jesus dentro da estrela, em uma cor só.",
+    fotos: ["natal-estrela-1", "natal-estrela-2"] },
+
+  { id: "natal-presepio", nome: "Luminária presépio", cat: "natal", temporada: "natal", preco: 100, selo: "", campos: [],
+    desc: "A Sagrada Família na estrebaria, iluminada por dentro com vela LED.",
+    fotos: ["natal-presepio-1", "natal-presepio-2"] },
+
+  { id: "natal-cortadores", nome: "Cortadores de biscoito", cat: "natal", temporada: "natal", preco: 39.9, selo: "", campos: [],
+    desc: "Kit com 7 modelos: boneco de neve, Mamãe Noel, Papai Noel, árvore, rena, biscoito e bola. Lavar à mão.",
+    fotos: ["natal-cortadores-1"] },
+
+  { id: "natal-letreiro", nome: "Letreiro Feliz Natal", cat: "natal", temporada: "natal", preco: 20, selo: "", campos: ["cor"],
+    desc: "Letreiro com floco de neve, 15 cm, para mesa ou aparador.",
+    fotos: ["natal-letreiro-1"] }
+];
+
+/* Trabalhos feitos para clientes */
+window.TRABALHOS = [
+  { cliente: "Fazan Mesa Posta", feito: "Logo de balcão em relevo, com base", foto: "fazan-1" },
+  { cliente: "OuroCar", feito: "Chaveiro que vira suporte de celular e abre a página da oficina", foto: "ourocar-1" },
+  { cliente: "COMUFER", feito: "Porta-chaves com a mensagem da empresa", foto: "comufer-1" },
+  { cliente: "Delta Fitness", feito: "Chaveiro de anilha, painel e expositor", foto: "delta-1" },
+  { cliente: "Sushila", feito: "Chaveiros em forma de sushi", foto: "sushila-1" },
+  { cliente: "GlobalLoc", feito: "Chaveiros de volante e de camiseta", foto: "globalloc-1" },
+  { cliente: "Burgers House Grill", feito: "Mini hambúrguer de chaveiro", foto: "bhg-1" },
+  { cliente: "Petshop", feito: "Expositor giratório com bichinhos", foto: "expositor-pet-1" }
 ];
