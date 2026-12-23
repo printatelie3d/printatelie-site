@@ -57,6 +57,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn svg{width:20px;height:20px;flex:none}
 .btn.pri{background:var(--lar);color:#fff;box-shadow:0 10px 26px -10px rgba(253,110,15,.9);grid-column:1/-1;font-size:16.5px;padding:17px}
 .btn.sec{background:rgba(255,244,230,.07);color:var(--creme);border:1px solid rgba(255,244,230,.2)}
+.btn.cheio{grid-column:1/-1}
+.dica{margin-top:10px;font-size:13px;text-align:center;color:var(--ouro)}
 /* seções */
 section{padding:26px 16px 4px}
 .sec-t{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;gap:10px}
@@ -201,7 +203,10 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Cardápio do dia</a>
     <a class="btn sec" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20Paladar%20Ouroeste%2C%20Av.%20dos%20Bandeirantes%2C%201596%2C%20Ouroeste%20-%20SP" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 10-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Como chegar</a>
+    <a class="btn sec cheio" id="salvarContato" href="paladar.vcf?v=1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.7"/><path d="M2.8 20.2a6.8 6.8 0 0113.4 0M19 7.5v6M16 10.5h6"/></svg>Salvar contato</a>
   </div>
+  <p class="dica" id="dicaContato" role="status" hidden></p>
 </div>
 
 <section class="rv">
@@ -545,6 +550,17 @@ footer a{color:var(--lar);font-weight:600;text-decoration:none}
     L.push("","(pedido feito pelo chaveiro do Paladar)");
     window.open(wa(L.join("\n")),"_blank");
   };
+
+  /* Salvar contato: o iPhone abre a ficha direto; o Android baixa o cartão e a pessoa toca em Abrir */
+  var sc=document.getElementById("salvarContato"),dc=document.getElementById("dicaContato");
+  sc.addEventListener("click",function(){
+    var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+    dc.textContent=/Instagram|FBAN|FBAV/.test(u)?"Se não abrir, toque nos três pontinhos e abra a página no navegador"
+      :ios?"Toque em “Criar Novo Contato”"
+      :/Android/.test(u)?"Baixou? Toque em “Abrir” e depois em “Salvar”"
+      :"Abra o arquivo baixado para salvar o contato";
+    dc.hidden=false;
+  });
 
   var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}});},{threshold:.1}):null;
   document.querySelectorAll(".rv").forEach(function(el){io?io.observe(el):el.classList.add("on");});
